@@ -1,0 +1,298 @@
+/* ================= GENERAL ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+   font-family: 'vazir_Persian', 'Tahoma', sans-serif; /* Font Family */
+    background: linear-gradient(135deg, #eef4ff, #f9fbff); /* Soft gradient background */
+    direction: rtl; /* Right-to-left for Persian */
+    margin: 0;
+    padding: 20px;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.nav {
+    width: 90%;
+    max-width: 1000px;
+    height: 70px;
+    margin: 20px auto;
+    background-color: #78a5e0; /* Vazir-Persian blue */
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    /* grid-area: nav; /* Removed grid-area as it's not used in this context */
+}
+
+.nav-container { /* Added to center nav items if needed */
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; /* Add padding for smaller screens */
+}
+
+.logo { /* Assuming you might have a logo element */
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ul1 {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+    gap: 15px; /* Space between list items */
+}
+
+.ul1 li {
+    margin: 0; /* Removed margin from li as gap is used */
+}
+
+.a1 {
+    padding: 10px 22px; /* Slightly larger padding */
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 30px; /* More rounded corners */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+    display: inline-block; /* Needed for padding and transition */
+}
+
+.a1:hover,
+.a1.active {
+    background-color: white;
+    color: #78a5e0;
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Font Definition */
+@font-face{
+    font-family: 'vazir_Persian';
+    src: url('../font/vazir-font-v16.1.0/Vazir.ttf') format('truetype');
+}
+
+/* ================= CONTAINER (Form Section) ================= */
+.container { /* Renamed from assignment-section for consistency with your provided CSS */
+    max-width: 600px; /* Adjusted max-width slightly */
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid #e8eef7; /* Light border */
+}
+
+h2 {
+    text-align: center;
+    color: #14325e; /* Darker blue for heading */
+    margin-bottom: 30px;
+    font-size: 28px; /* Slightly larger heading */
+    font-weight: 700;
+}
+
+/* ================= FORM ELEMENTS ================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: right; /* Align labels and inputs to the right */
+}
+
+label {
+    font-weight: 600; /* Slightly bolder */
+    color: #333;
+    font-size: 15px; /* Slightly larger font size */
+}
+
+form input[type="text"],
+form textarea {
+    padding: 14px 18px; /* Adjusted padding */
+    border-radius: 12px; /* More rounded */
+    border: 1px solid #cfd8e3; /* Softer border color */
+    font-size: 15px;
+    font-family: 'vazir_Persian', sans-serif;
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8faff; /* Light background for inputs */
+    outline: none; /* Remove default outline */
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #78a5e0; /* Vazir-Persian blue on focus */
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(120, 165, 224, 0.2); /* Softer glow */
+}
+
+/* Custom File Input Styling */
+.file-input-wrapper { /* This class is used in the HTML to wrap the file input */
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f0f7ff; /* Light blue background for file input area */
+    border: 2px dashed #78a5e0; /* Dashed border for file input */
+    border-radius: 12px; /* Match other inputs */
+    cursor: pointer; /* Indicate it's clickable */
+    padding: 0; /* Remove padding from wrapper, input will cover it */
+}
+
+.file-input-wrapper input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Hide the default file input visually */
+    cursor: pointer;
+    z-index: 1; /* Ensure it's above the span */
+    padding: 0; /* Reset padding for the hidden input */
+    margin: 0; /* Reset margin for the hidden input */
+    border: none; /* Reset border for the hidden input */
+}
+
+/* Style for the span that displays the file name */
+.file-name-display {
+    flex-grow: 1;
+    padding: 14px 18px;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 15px;
+    pointer-events: none; /* Span is not clickable, input is */
+    background: none; /* No background needed for span itself */
+    border: none; /* No border needed for span itself */
+    border-radius: 12px; /* Match wrapper's radius */
+}
+
+
+/* ================= BUTTON ================= */
+button.submit-btn { /* Targeting button with class submit-btn */
+    background: linear-gradient(135deg, #78a5e0, #5a8ccf); /* Gradient button */
+    color: white;
+    padding: 14px 25px; /* Larger padding */
+    border: none;
+    border-radius: 12px; /* Rounded corners */
+    font-size: 17px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(120, 165, 224, 0.3); /* Soft shadow */
+}
+
+button.submit-btn:hover {
+    background: linear-gradient(135deg, #5a8ccf, #4a7bb0); /* Darker gradient on hover */
+    transform: translateY(-3px); /* More pronounced lift */
+    box-shadow: 0 8px 20px rgba(120, 165, 224, 0.4); /* Stronger shadow on hover */
+}
+
+/* Back Link */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #78a5e0;
+}
+
+/* Footer styles if you use them */
+.footer1,
+.footer2,
+.footer3 {
+    background-color: #a4d6ff;
+    height: 50px;
+    margin-top: 30px; /* Add some space above footer */
+}
+
+.footer1 { grid-area: footer1; }
+.footer2 {
+    grid-area: footer2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #1e3a8a; /* Dark blue text for footer */
+    font-weight: 500;
+}
+.footer3 { grid-area: footer3; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+    body {
+        padding: 10px; /* Less padding on small screens */
+    }
+    .nav {
+        height: 60px;
+        margin: 10px auto;
+        width: 98%;
+    }
+    .nav-container {
+        padding: 0 10px;
+    }
+    .ul1 {
+        flex-direction: column; /* Stack nav links vertically */
+        align-items: center;
+        gap: 5px;
+        position: absolute; /* Position them if needed, or keep inline */
+        top: 70px; /* Adjust position */
+        left: 10px; /* Adjust position */
+        background: #78a5e0;
+        border-radius: 10px;
+        padding: 10px;
+        display: none; /* Hide by default, use JS for toggling */
+    }
+    .a1 {
+        padding: 8px 15px;
+        font-size: 15px;
+    }
+    .container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    button.submit-btn {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+/* Added styles for .error-message for consistency */
+.error-message {
+    color: #e74c3c; /* Red */
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+    text-align: right;
+}

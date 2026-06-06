@@ -1,0 +1,368 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+   font-family: 'vazir_Persian', 'Tahoma', sans-serif;
+    background-color: #ffffff;
+    direction: rtl;
+}
+
+@font-face{
+    font-family: 'vazir_Persian';
+    src: url('../font/vazir-font-v16.1.0/Vazir.ttf') format('truetype');
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+img{
+    max-width: 100%;
+}
+
+img:hover{
+    opacity: 0.7;
+}
+
+
+/* =============== GRID CONTAINER =============== */
+
+.container{
+    display: grid;
+
+    grid-template-areas:
+        "header header header"
+        "nav nav nav"
+        "title title title"
+        "homework homework homework"
+        "cont cont cont"
+        "footer1 footer2 footer3"
+       ;
+
+    grid-template-columns: repeat(3,1fr);
+
+    min-height: 100vh;
+}
+
+
+
+/* =============== HEADER =============== */
+
+.header{
+    grid-area: header;
+    height: 10px;
+    background-color: #f5f5f5;
+}
+
+
+
+/* =============== NAVBAR =============== */
+
+.nav{
+    width: 90%;
+    max-width: 1000px;
+    height: 70px;
+    margin: 20px auto;
+    background-color: #78a5e0;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    grid-area: nav;
+}
+
+.ul1{
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.ul1 li{
+    margin: 0 10px;
+}
+
+.a1{
+    padding: 8px 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.a1:hover,
+.a1.active{
+    background-color: white;
+    color: #78a5e0;
+}
+
+
+
+/* =============== TITLE =============== */
+
+.dashboard-title{
+    grid-area: title;
+
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+}
+
+
+
+/* =============== HOMEWORK SECTION (تکالیف) =============== */
+
+.homework-section{
+    grid-area: homework;
+
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+}
+
+.homework-section h2{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.download-box{
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px auto;
+    width: 85%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.download-box:hover{
+    transform: translateY(-4px);
+}
+
+.download-box a{
+    display: inline-block;
+    margin-top: 10px;
+    background: #3498db;
+    color: white !important;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.download-box a:hover{
+    background: #217dbb;
+}
+
+.homework-section p{
+    margin-top: 8px;
+    color: #555;
+}
+
+
+
+/* =============== ASSIGNMENTS SECTION (نمونه سؤالات) =============== */
+
+.assignment-container{
+    grid-area: cont;
+
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 30px;
+}
+
+.assignment-card{
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.assignment-card:hover{
+    transform: translateY(-5px);
+}
+
+.download-btn{
+    display: inline-block;
+    margin: 10px 0;
+    padding: 10px 18px;
+    background: #3498db;
+    color: white;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.download-btn:hover{
+    background: #217dbb;
+}
+
+.assignment-card button{
+    margin-top: 10px;
+    padding: 10px 18px;
+    border: none;
+    background: #2ecc71;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.assignment-card button:hover{
+    background: #27ae60;
+}
+
+.submission-info{
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+
+
+/* =============== FOOTERS =============== */
+
+.footer1{
+    background-color: #a4d6ff;
+    height: 220px;
+    margin-bottom: 0px;
+    
+}
+
+
+
+
+
+/* =============== RESPONSIVE =============== */
+
+/* =============== RESPONSIVE TABLET =============== */
+
+@media (max-width: 992px){
+
+    .container{
+        grid-template-areas:
+        "header"
+        "nav"
+        "title"
+        "homework"
+        "cont"
+        "footer1"
+        "footer2"
+        "footer3";
+
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-title{
+        font-size: 28px;
+    }
+
+    .homework-section{
+        width: 95%;
+        padding: 15px;
+    }
+
+    .download-box{
+        width: 100%;
+    }
+
+    .assignment-container{
+        width: 95%;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 20px;
+    }
+
+}
+
+
+/* =============== RESPONSIVE MOBILE =============== */
+
+@media (max-width: 600px){
+
+    body{
+        overflow-x: hidden;
+    }
+
+    .nav{
+        width: 95%;
+        height: auto;
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .ul1{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ul1 li{
+        margin: 0;
+    }
+
+    .a1{
+        display: block;
+        text-align: center;
+    }
+
+    .dashboard-title{
+        font-size: 22px;
+        margin: 30px 0;
+    }
+
+    .homework-section{
+        width: 95%;
+        padding: 10px;
+    }
+
+    .download-box{
+        width: 100%;
+        padding: 12px;
+    }
+
+    .download-box a{
+        width: 100%;
+        text-align: center;
+    }
+
+    .assignment-container{
+        width: 95%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .assignment-card{
+        padding: 15px;
+    }
+
+    .download-btn,
+    .assignment-card button{
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer1,
+    .footer2,
+    .footer3{
+        height: auto;
+        padding: 15px;
+        text-align: center;
+    }
+
+}

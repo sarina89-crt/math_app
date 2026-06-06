@@ -1,0 +1,98 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل معلم</title>
+    <link rel="stylesheet" href="{% static 'css/teacher_dashboard.css' %}">
+</head>
+<body>
+    
+    <nav class="nav">
+        <ul class="ul1">
+            <li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+            <li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+            <li><a href="{% url 'teacher_dashboard' %}" class="a1 active">پنل معلم</a></li>
+            <li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <h2>پنل معلم</h2>
+
+        <div class="div_but">
+            <a href="{% url 'create_assignment' %}">
+                <button type="button" class="but_im">آپلود تکلیف جدید</button>
+            </a>
+        </div>
+
+        {% for assignment in assignments %}
+            <div class="assignment-card">
+
+                <h3>{{ assignment.get_type_display }} : {{ assignment.title }}</h3>
+
+                {% if assignment.description %}
+                    <p>{{ assignment.description }}</p>
+                {% endif %}
+
+                {% if assignment.file %}
+                    <p>
+                        <a href="{{ assignment.file.url }}" class="a1" download>
+                            دانلود فایل تکلیف
+                        </a>
+                    </p>
+                {% endif %}
+
+                <h4>پاسخ‌های دانش‌آموزان</h4>
+
+                {% for submission in assignment.submissions.all %}
+                    <div class="submission-box">
+
+                              <p><strong>نام دانش‌آموز:</strong> {{ submission.student.user.username }}</p>
+
+
+                        {% if submission.file %}
+                            <p>
+                                <a href="{{ submission.file.url }}" class="a1" download>
+                                    دانلود پاسخ دانش‌آموز
+                                </a>
+                            </p>
+                        {% endif %}
+
+                        <p>
+                            <a href="{% url 'grade_submission' submission.id %}" class="a1">
+                                ثبت / ویرایش نمره
+                            </a>
+                        </p>
+
+                        {% if submission.is_checked %}
+                            <p><strong>نمره:</strong> {{ submission.grade }}</p>
+
+                            {% if submission.teacher_comment %}
+                                <p><strong>نظر معلم:</strong> {{ submission.teacher_comment }}</p>
+                            {% endif %}
+                        {% else %}
+                            <p>هنوز نمره‌دهی نشده</p>
+                        {% endif %}
+
+                    </div>
+                {% empty %}
+                    <p>هنوز هیچ پاسخی برای این تکلیف ارسال نشده است.</p>
+                {% endfor %}
+
+            </div>
+        {% empty %}
+            <p>هنوز هیچ تکلیفی ثبت نشده است.</p>
+        {% endfor %}
+
+    </div>
+
+    <footer class="footer1"></footer>
+    <footer class="footer2"></footer>
+    <footer class="footer3"></footer>
+
+</body>
+</html>

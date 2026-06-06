@@ -1,0 +1,259 @@
+/* ================= GENERAL ================= */
+*{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'vazir_Persian', 'Tahoma', sans-serif;
+    background-color: #f8f9fa; /* کمی روشن‌تر برای خسته نشدن چشم */
+    direction: rtl;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* فونت را اینجا لود کن (همان کد قبلی خودت) */
+@font-face{
+    font-family: 'vazir_Persian';
+    src: url('../font/vazir-font-v16.1.0/Vazir.ttf') format('truetype');
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* ================= NAVBAR ================= */
+.nav {
+    width: 90%;
+    max-width: 1000px;
+    height: 70px;
+    margin: 20px auto;
+    background-color: #78a5e0;
+    border-radius: 50px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+}
+
+.ul1 {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.ul1 li {
+    margin: 0 10px;
+}
+
+.a1 {
+    padding: 8px 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 25px;
+}
+
+.a1:hover, .a1.active {
+    background-color: white;
+    color: #78a5e0;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.about-container {
+    max-width: 1100px;
+    margin: 50px auto; /* وسط‌چین کامل */
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.about-title {
+    text-align: center;
+    font-size: 32px;
+    color: #14325e;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.about-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #78a5e0;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap; /* برای موبایل */
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: justify;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #555;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+
+.about-image img:hover {
+    transform: scale(1.02);
+}
+
+/* ================= CONTACT BOX ================= */
+.contact-box {
+    margin-top: 50px;
+    padding: 30px;
+    background: #f0f7ff;
+    border-radius: 20px;
+    border-right: 6px solid #78a5e0;
+}
+
+.contact-box h3 {
+    margin-top: 0;
+    color: #14325e;
+}
+
+.contact-links a {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.contact-links a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px){
+
+    .about-container{
+        width: 92%;
+        padding: 30px;
+    }
+
+    .about-content{
+        gap: 30px;
+    }
+
+    .about-title{
+        font-size: 28px;
+    }
+
+}
+
+
+@media (max-width: 768px){
+
+    body{
+        overflow-x: hidden;
+    }
+
+    .nav{
+        width: 95%;
+        height: auto;
+        padding: 15px;
+        border-radius: 25px;
+    }
+    
+    .ul1{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ul1 li{
+        margin: 0;
+    }
+
+    .a1{
+        display: block;
+    }
+
+    .about-container{
+        width: 95%;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .about-content{
+        flex-direction: column-reverse;
+        gap: 25px;
+    }
+
+    .about-title{
+        font-size: 24px;
+    }
+
+    .about-text p{
+        font-size: 15px;
+    }
+
+    .about-image img{
+        max-width: 100%;
+    }
+
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer1,
+.footer2,
+.footer3{
+    background-color: #a4d6ff;
+    min-height: 50px;
+}
+
+.footer2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+@media (max-width:768px){
+
+    .footer1,
+    .footer2,
+    .footer3{
+        text-align: center;
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .footer2{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}

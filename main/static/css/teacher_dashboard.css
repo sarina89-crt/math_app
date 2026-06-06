@@ -1,0 +1,247 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'vazir_Persian', 'Tahoma', sans-serif;
+    background-color: #ffffff;
+    direction: rtl;
+}
+
+@font-face{
+    font-family: 'vazir_Persian';
+    src: url('../font/vazir-font-v16.1.0/Vazir.ttf') format('truetype');
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+
+img{
+    max-width: 100%;
+}
+
+img:hover{
+    opacity: 0.7;
+}
+.but_im{
+    background-color: #0d6efd;
+    color: #f5f5f5;
+    border-radius: 15px;
+    height: 45px;
+    width: 120px;
+    border-color:white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.but_im:hover{
+    opacity: 0.8;
+}
+/* ================= CONTAINER ================= */
+
+.container{
+    display: grid;
+
+    grid-template-areas:
+    "header header header"
+    "nav nav nav"
+    "div2 div2 div2"
+    "cont cont cont"
+    "footer1 footer1 footer1"
+    "footer2 footer2 footer2"
+    "footer3 footer3 footer3";
+
+    grid-template-columns: repeat(3,1fr);
+
+    min-height: 100vh;
+}
+.div_but {
+    grid-area: div2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.assignment-container {
+    grid-area: cont;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    grid-area: header;
+    height: 10px;
+    background-color: #f5f5f5;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.nav{
+    width: 90%;
+    max-width: 1000px;
+    height: 70px;
+    margin: 20px auto;
+    background-color: #78a5e0;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    grid-area: nav;
+}
+
+.ul1{
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.ul1 li{
+    margin: 0 10px;
+}
+
+.a1{
+    padding: 8px 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.a1:hover,
+.a1.active{
+    background-color: white;
+    color: #78a5e0;
+}
+
+/* ================= CONTENT ================= */
+
+.assignment-container{
+    grid-area: cont;
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.teacher-title{
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #222;
+    text-align: center;
+}
+
+.section-title{
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #0d6efd;
+    text-align: center;
+}
+
+.assignment-card,
+.submission-card{
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.assignment-card h3{
+    margin-bottom: 10px;
+}
+
+.assignment-card p,
+.submission-card p{
+    color: #555;
+    line-height: 1.8;
+}
+
+.teacher-btn{
+    display: inline-block;
+    padding: 10px 18px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.teacher-btn:hover{
+    background: #0b5ed7;
+}
+
+/* ================= FOOTER ================= */
+
+.footer1,
+.footer2,
+.footer3{
+    background-color: #a4d6ff;
+    height: 50px;
+}
+
+.footer1{
+    grid-area: footer1;
+}
+
+.footer2{
+    grid-area: footer2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer3{
+    grid-area: footer3;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+
+    .nav{
+        width: 95%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .ul1{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .teacher-title{
+        font-size: 24px;
+    }
+
+    .assignment-card,
+    .submission-card{
+        padding: 15px;
+    }
+
+    .teacher-btn{
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 10px 0;
+    }
+}
+.div_but{
+    width: 95%;
+    margin: 20px auto;
+}
+
+.but_im{
+    width: 100%;
+    max-width: 200px;
+}

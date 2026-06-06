@@ -1,0 +1,295 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>home</title>
+</head>
+<body>
+  <div class="container">
+  <header class="header">
+  </header>
+     
+    <nav class="nav">
+      <ul class="ul1">
+
+          <li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+
+          <li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+
+          {% if user.is_authenticated %}
+
+             {% if user.is_staff %}
+                <li><a href="{% url 'teacher_dashboard' %}" class="a1">پنل معلم</a></li>
+             {% else %}
+                <li><a href="{% url 'student_dashboard' %}" class="a1">پنل دانش آموز</a></li>
+             {% endif %}
+
+                <li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+
+          {% else %}
+
+                <li><a href="{% url 'login' %}" class="a1">ورود</a></li>
+
+          {% endif %}
+   
+      </ul>
+    </nav>
+
+    <section class="hero">
+       <div class="hero-content">
+           <h1>ریاضیات، منطقِ پنهانِ جهان است.</h1>
+           <p>آموزش مناسب و مفهومی ریاضی نهم</p>
+           <button>
+               <a style="color: aliceblue;" href="https://riaziasan.com/class9/" target="_blank" rel="noopener noreferrer">
+                 شروع آموزش ریاضی نهم
+               </a>
+
+           </button>
+
+       </div>
+
+       <div class="hero-image"></div>
+    </section>
+
+
+   
+    <div class="p1">   <h3 id="h3">ریاضی دانان بزرگ ایرانی</h3></div>
+    <div class="main4">
+        <div class="div-book">
+            <img class="book2" src="../../static/img/Math-profile-picture-19.jpg" alt="">
+            <p> مریم میرزاخانی (۲۲ اردیبهشت ۱۳۵۶ – ۲۳ تیر ۱۳۹۶) ریاضی‌دان ایرانی و استاد دانشگاه استنفورد بود. میرزاخانی در سال ۲۰۱۴ به دلیل کنش‌گری در زمینه «دینامیک و هندسه سطوح ریمانی و فضاهای پیمانه‌ای آن‌ها» برنده 
+مدال فیلدز
+ شد که بالاترین جایزه در ریاضیات است. وی نخستین زن و ایرانی برندهٔ مدال فیلدز است.
+</p>
+
+        </div>
+        <div class="div-book1">
+            <img class="book1" src="../../static/img/خیام.jpg" alt='img'>
+            <p>عمر خیام منجم است، فیلسوف است، ریاضی دان بزرگی است. تقویم شمسی که امروزه از آن استفاده می کنیم حاصل تلاش های اوست
+                امام غیاث‌الدین ابوالفتح عمر بن ابراهیم خیام نیشابوری از حکما و ریاضیدانان و شاعران بزرگ اواخر قرن پنجم و اوایل قرن ششم است سال ولادت حکیم عمر خیام دقیقاً مشخص نیست. او در شهر نیشابور به دنیا آمد. به این علت به او خیام می‌گفتند که پدرش به شغل خیمه دوزی مشغول بوده است.
+            </p>
+
+        </div>
+        <div class="div-book2">
+            <img class="book3" src="../../static/img/خوارزمی2.jpg" alt="img">
+            <p>ین دانشمند بزرگ سال 780 میلادی متولد شد و 70 سال بعد، یعنی 850  میلادی درگذشت. محمد بن موسی خوارزمی ستاره‌شناس، فیلسوف‌، جغرافی‌دان و مورخ مشهور ایرانی است که در دوران عباسیان زندگی می‌کرد.   بیشتر کتب به‌ جا مانده از او مربوط‌ به ریاضیات و جبر بوده و بسیاری از دانشمندان او را پدر جبر می‌نامند. جرج سارتن، یکی از معروف‌ترین مورخان علم، در بخش‌های مختلف کتاب خود درباره قرن نهم توضیحات داده و آن بخش را «عصر خوارزمی» نام‌گذاری کرده است. </p>
+
+        </div>
+        <div class="div-book3">
+            <img class="book4" src="../../static/img/ابوریحان.jpg" alt="img">
+            <p> ابوریحان بیرونی در **ریاضیات**، به‌ویژه در **هندسه و مثلثات**، کارهای بسیار مهمی انجام داد.  
+او برای **محاسبه دقیق‌تر اندازه‌ها و فاصله‌ها** روش‌های علمی و پیشرفته‌ای ارائه کرد و در حل مسائل هندسی مهارت زیادی داشت.  
+دستاوردهای او پایه‌ای برای پیشرفت‌های بعدی در **نجوم و ریاضیات** شد.
+
+</p>
+
+        </div>
+    </div>
+    <div class="p2"> <h3 id="h32">شگفتی های ریاضی</h3></div>
+    <div class="main5">
+       <div class="boo1">
+        <video controls  class="video1">
+            <source src="../../static/video/deee83a6091c62a21177daf82f2d21f655767857-720p (1).mp4">
+        </video>
+        <p>عدد پی (π) نسبت محیط دایره به قطر آن است و مقدار تقریبی‌اش ۳٫۱۴ می‌باشد. جالب است بدانید رقم‌های اعشاری پی هیچ‌وقت تمام نمی‌شوند و الگوی تکراری هم ندارند.</p></div>
+       <div class="boo2">
+        <img class="img-b" src="../../static/img/2-Figure1-1.webp" alt="img">
+        <p>تناسب ابعاد مختلف بدن، سرعت حرکت بدن، نظم کارکرد اندام مختلف، زمان‌بندی فعالیت‌های مختلف بدن که با نام ساعت بدن شناخته می‌شود و… همه‌وهمه تنها بخشی از مصداق وجود ریاضی در بدن است.</p>
+       </div>
+       <div class="boo3">
+        <img class="img-b" src="../../static/img/shegeftihaye-riazi1-6.jpg.webp" alt="imgs">
+        <p>شاید فکر کنید، حفظ کردن تقویم غیرممکن یا دروغ است، ولی کاملا حقیقت دارد! شما می‌توانید تنها در چند دقیقه کل تقویم سال را مثل آب خوردن یاد بگیرید. فقط کافی است بدانید، اولین شنبه هر ماه چندم است؟ مثلا نخستین شنبه فروردین سال 1400 هفتم است.
+            باید برای شنبه‌های هر ماه در ذهن‌تان یک رمز بسازید. منظور از رمز این است که با نشانه‌گذاری به‌راحتی بتوانید تقویم را حفظ کنید.
+        </p>
+       </div>
+    </div>
+    <div id="main3" class="main3">
+       
+      {% for assignment in assignments %}
+
+      <div class="download-box">
+
+         <a href="#" onclick="openDownloadModal('/media/assignments/riazi9-term2-1404.pdf'); return false;">
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+            <p>1403-1404 سوالات</p>
+
+          </a>
+
+      </div>
+
+      {% endfor %}
+      {% for assignment in assignments %}
+
+      <div class="download-box">
+
+         <a href="/media/assignments/riazi9-1402-2.pdf" onclick="openDownloadModal(this.href); return false;">
+
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+            <p> نمونه سوالات</p>
+
+          </a>
+
+      </div>
+       
+      
+
+      <div class="download-box">
+
+        <a href="/media/assignments/Doc20230512-305%20(1).pdf" onclick="openDownloadModal(this.href); return false;">
+
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+           <p> نمونه سوالات</p>
+
+          </a>
+
+      </div>
+
+      
+
+      <div class="download-box">
+
+          <a href="/media/assignments/riazi9-term2n-10.pdf" onclick="openDownloadModal(this.href); return false;">
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+           <p> نمونه سوالات</p>
+
+          </a>
+
+      </div>
+
+      
+
+      <div class="download-box">
+
+        <a href="/media/assignments/riazi9-1402-3.pdf" onclick="openDownloadModal(this.href); return false;">
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+            <p> نمونه سوالات</p>
+          </a>
+
+      </div>
+
+      
+
+      <div class="download-box">
+
+       <a href="/media/assignments/riazi9-baftdar-1.pdf" onclick="openDownloadModal(this.href); return false;">
+
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+            <p> نمونه سوالات</p>
+
+          </a>
+
+      </div>
+
+      
+
+      <div class="download-box">
+
+        <a href="/media/assignments/riazi9-sh1404-hormozgan.pdf" onclick="openDownloadModal(this.href); return false;">
+
+
+
+            <img
+                class="img_n"
+                src="{% static 'img/سوالات-امتحان-نهایی-نوبت-دوم-ریاضی-نهم-خرداد-1403_page-0001.webp' %}"
+            >
+
+            <p>نمونه سوالات</p>
+
+          </a>
+
+      </div>
+
+      {% endfor %}
+       
+    </div>
+    <footer class="footer1"></footer>
+    <footer class="footer2">
+       
+    </footer>
+    <footer class="footer3">
+        
+    </footer>
+  </div>
+  <div id="downloadModal" class="modal">
+    <div class="modal-box">
+        <h3>دانلود فایل</h3>
+        <p>آیا می‌خواهید این فایل دانلود شود؟</p>
+
+        <button onclick="confirmDownload()" class="btn-blue">بله</button>
+        <button onclick="closeModal()" class="btn-gray">خیر</button>
+    </div>
+  </div>
+<script>
+let fileToDownload = "";
+
+
+
+function openDownloadModal(fileUrl){
+    fileToDownload = fileUrl;
+    document.getElementById("downloadModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("downloadModal").style.display = "none";
+    fileToDownload = "";
+}
+
+
+function closeModal(){
+    document.getElementById("downloadModal").style.display = "none";
+}
+
+function confirmDownload(){
+    if (fileToDownload) {
+        const link = document.createElement("a");
+        link.href = fileToDownload;
+        link.setAttribute("download", "");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    closeModal();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ایجاد تکلیف جدید</title>
+    <link rel="stylesheet" href="../static/css/upload_homework.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-container">
+         
+            <ul class="ul1">
+                <li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+                <li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+                <li><a href="{% url 'teacher_dashboard' %}" class="a1 active">پنل معلم</a></li>
+                <li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <section class="assignment-section">
+            <div class="assignment-header">
+                <h1>ایجاد تکلیف جدید</h1>
+                <p>لطفاً عنوان و جزئیات تکلیف را وارد کرده و فایل مربوطه را انتخاب نمایید.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="assignment-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_title">عنوان تکلیف:</label>
+                    <input type="text" name="title" id="id_title" required placeholder="عنوان تکلیف را اینجا وارد کنید">
+                    {# اگر از Django Forms استفاده می‌کنید، این خط را جایگزین کنید: {{ form.title }} #}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_description">توضیحات تکلیف:</label>
+                    <textarea name="description" id="id_description" rows="5" required placeholder="توضیحات کامل تکلیف را در اینجا بنویسید"></textarea>
+                    {# اگر از Django Forms استفاده می‌کنید، این خط را جایگزین کنید: {{ form.description }} #}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_assignment_file">فایل تکلیف:</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" name="assignment_file" id="id_assignment_file" required>
+                        <!-- <span class="file-name-display">هیچ فایلی انتخاب نشده</span> -->
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ثبت تکلیف
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer1">
+        <p>© 2026 - Math App. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script src="{% static 'js/assignment_script.js' %}"></script>
+</body>
+</html>

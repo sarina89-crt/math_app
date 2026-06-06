@@ -1,0 +1,81 @@
+{% load static %}
+{% load custom_filters %} 
+{% load dict_extras %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}">
+    <title>پنل دانش‌آموز</title>
+</head>
+<body>
+<div class="container">
+    <header class="header"></header>
+
+    <nav class="nav">
+        <ul class="ul1">
+            <li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+            <li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <li><a href="{% url 'teacher_dashboard' %}" class="a1">پنل معلم</a></li>
+                {% else %}
+                    <li><a href="{% url 'student_dashboard' %}" class="a1">پنل دانش آموز</a></li>
+                {% endif %}
+                <li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}" class="a1">ورود</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <h2 class="dashboard-title">تکالیف / نمونه سوالات</h2>
+
+       <div class="assignment-container">
+        {# این حلقه اصلی برای نمایش تکالیف است #}
+        {% for assignment in assignments %}
+            <div class="assignment-item"> {# بهتره هر تکلیف داخل یک div جدا باشه #}
+                <h3>{{ assignment.title }}</h3> {# فرض میکنیم assignment.title داریم #}
+                <p>{{ assignment.description }}</p> {# فرض میکنیم assignment.description داریم #}
+
+                {% if assignment.file %} {# اگر فایلی برای تکلیف هست #}
+                    <a href="{{ assignment.file.url }}" class="download-btn" download>دانلود فایل تکلیف</a>
+                {% endif %}
+
+                {% with student_submission=student_submissions|get_item:assignment.id %}
+                    {% if student_submission %}
+                        <div class="submission-info">
+                            <p>
+                                وضعیت:
+                                {% if student_submission.is_checked %}
+                                    ✅ بررسی شده
+                                {% else %}
+                                    ⏳ در انتظار بررسی
+                                {% endif %}
+                            </p>
+                            <p>نمره: {{ student_submission.grade|default:"ثبت نشده" }}</p>
+                            <p>نظر معلم: {{ student_submission.teacher_comment|default:"-" }}</p>
+                        </div>
+                    {% else %}
+                     
+                        <p>شما هنوز پاسخی برای این تکلیف ارسال نکرده‌اید.</p>
+                    {% endif %}
+                {% endwith %}
+               
+             
+                <form action="{% url 'upload_homework' assignment.id %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="file" name="file" required>
+                    <button type="submit">ارسال/به‌روزرسانی تکلیف</button>
+                </form>
+            </div> {# بستن div.assignment-item #}
+        {% empty %} {# اگر assignment ها خالی بود #}
+            <p>هیچ تکلیف یا نمونه سوالی ثبت نشده است.</p>
+        {% endfor %} {# بستن حلقه for #}
+    </div> {# بستن div.assignment-container #}
+
+</div>
+</body>
+</html>

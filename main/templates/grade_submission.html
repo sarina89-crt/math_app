@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{% static 'css/grade_submission.css' %}">
+
+<title>نمره دهی</title>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header"></header>
+
+<nav class="nav">
+
+<ul class="ul1">
+
+<li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+
+<li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+
+{% if user.is_authenticated %}
+
+    {% if user.is_staff %}
+        <li><a href="{% url 'teacher_dashboard' %}" class="a1">پنل معلم</a></li>
+    {% else %}
+        <li><a href="{% url 'student_dashboard' %}" class="a1">پنل دانش آموز</a></li>
+    {% endif %}
+
+<li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+
+{% else %}
+
+<li><a href="{% url 'login' %}" class="a1">ورود</a></li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+
+<div class="grade-container">
+
+<h2 class="grade-title">نمره دهی</h2>
+
+<p class="grade-info">
+            دانش‌آموز:
+            {{ submission.student.user.username }}
+</p>
+
+
+<p class="grade-info">
+
+تکلیف:
+{{ submission.assignment.title }}
+
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+class="grade-input"
+type="number"
+name="grade"
+placeholder="نمره">
+
+<br><br>
+
+<textarea
+class="grade-textarea"
+name="teacher_comment"
+placeholder="نظر معلم"></textarea>
+
+<br><br>
+
+<button class="grade-btn" type="submit">
+ثبت نمره
+</button>
+
+</form>
+
+</div>
+
+
+<footer class="footer1"></footer>
+
+<footer class="footer2">
+
+
+
+</footer>
+
+<footer class="footer3"></footer>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+{% load static %}
+<img src="{% static 'main/images/photo.jpg' %}" alt="">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>درباره ما</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/about_us.css">
+   
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+    </header>
+     <nav class="nav">
+      <ul class="ul1">
+
+          <li><a href="{% url 'home' %}" class="a1">صفحه اصلی</a></li>
+
+          <li><a href="{% url 'about_us' %}" class="a1">درباره ما</a></li>
+
+          {% if user.is_authenticated %}
+
+             {% if user.is_staff %}
+                <li><a href="{% url 'teacher_dashboard' %}" class="a1">پنل معلم</a></li>
+             {% else %}
+                <li><a href="{% url 'student_dashboard' %}" class="a1">پنل دانش آموز</a></li>
+             {% endif %}
+
+                <li><a href="{% url 'logout' %}" class="a1">خروج</a></li>
+
+          {% else %}
+
+                <li><a href="{% url 'login' %}" class="a1">ورود</a></li>
+
+          {% endif %}
+   
+      </ul>
+    </nav>
+ 
+<main class="about-container">
+    <h1 class="about-title">درباره سامانه مدیریت تکالیف</h1>
+
+    <div class="about-content">
+
+        <!-- متن توضیحات -->
+        <div class="about-text">
+            <p>
+                این سامانه با هدف ساده‌سازی و بهبود فرآیند مدیریت تکالیف برای دانش‌آموزان و معلمان طراحی شده است.
+                تمرکز اصلی ما ایجاد بستری سریع، ساده و کاربردی برای تعامل مؤثر بین معلم و دانش‌آموز می‌باشد.
+            </p>
+
+            <p>
+                دانش‌آموزان می‌توانند تکالیف خود را مشاهده کرده، پاسخ‌ها را به‌صورت آنلاین ارسال کنند
+                و بازخورد و نمرات خود را در کوتاه‌ترین زمان دریافت نمایند.
+                همچنین معلمان امکان بررسی، مدیریت و پیگیری وضعیت تکالیف را به‌صورت یکپارچه دارند.
+            </p>
+
+            <p>
+                این پروژه با رویکرد آموزشی و توسعه مهارت‌های نرم‌افزاری پیاده‌سازی شده
+                و تلاش شده تا رابط کاربری آن ساده و قابل فهم برای همه کاربران باشد.
+            </p>
+        </div>
+
+        <!-- تصویر -->
+        <div class="about-image">
+            <!-- مسیر عکس خودت رو اینجا بذار -->
+            <img src="../static/img/965353_870.jpg" alt="سامانه آموزشی">
+        </div>
+
+    </div>
+
+    <!-- اطلاعات تماس -->
+    <div class="contact-box">
+        <h3>اطلاعات تماس</h3>
+
+        <p>
+            ایمیل:
+            <a href="mailto:sarinadavoodabadi2@gmail.com">
+                sarinadavoodabadi2@gmail.com
+            </a>
+        </p>
+
+        <p>
+            تلفن:
+            <a href="tel:09206440139" dir="ltr">
+                0920 644 0139
+            </a>
+        </p>
+    </div>
+</main>
+</div>
+    <footer class="footer1"></footer>
+    <footer class="footer2">
+       
+    <footer class="footer3">
+        
+    </footer>
+  </div>
+</body>
+</html>
